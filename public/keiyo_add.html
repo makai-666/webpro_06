@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>駅を追加する</title>
+</head>
+<body>
+  <h1>駅を追加する</h1>
+  <form action="/keiyo_add" method="get">
+    <p><label for="id">ID</label> <input type="number" name="id" id="id" required></p>
+    <p><label for="code">駅コード</label> <input type="text" name="code" id="code" required></p>
+    <p><label for="name">駅名</label> <input type="text" name="name" id="name" required></p>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/keiyo">駅一覧</a></p>
+</body>
+</html>
