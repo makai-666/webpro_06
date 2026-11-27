@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>読書リスト</title>
+</head>
+<body>
+  <h1>読書リスト</h1>
+  <table>
+    <thead><tr><th scope="col">書名</th><th scope="col">著者</th></tr></thead>
+    <tbody>
+      <% for (const book of books) { %>
+        <tr><td><%= book.title %></td><td><%= book.author %></td></tr>
+      <% } %>
+    </tbody>
+  </table>
+  <h2>本を追加</h2>
+  <form action="/books/add" method="get">
+    <p><label for="title">書名</label> <input type="text" name="title" id="title" required></p>
+    <p><label for="author">著者</label> <input type="text" name="author" id="author" required></p>
+    <input type="submit" value="登録">
+  </form>
+</body>
+</html>

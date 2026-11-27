@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>京葉線の駅一覧</title>
+</head>
+<body>
+  <h1>京葉線の駅一覧</h1>
+  <p><a href="/keiyo2/create">追加</a></p>
+  <table>
+    <thead><tr><th scope="col">ID</th><th scope="col">駅コード</th><th scope="col">駅名</th></tr></thead>
+    <tbody>
+      <% let number = 0; %>
+      <% for (const station of data) { %>
+        <tr>
+          <td><%= station.id %></td>
+          <td><%= station.code %></td>
+          <td><a href="/keiyo2/<%= number %>"><%= station.name %></a></td>
+        </tr>
+        <% number += 1; %>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>

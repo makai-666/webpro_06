@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>京葉線の駅一覧（表）</title>
+</head>
+<body>
+  <h1>京葉線の駅一覧</h1>
+  <p><a href="/public/keiyo_add.html">駅を追加</a></p>
+  <table>
+    <thead><tr><th scope="col">ID</th><th scope="col">駅コード</th><th scope="col">駅名</th></tr></thead>
+    <tbody>
+      <% for (const station of data) { %>
+        <tr><td><%= station.id %></td><td><%= station.code %></td><td><%= station.name %></td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</body>
+</html>
