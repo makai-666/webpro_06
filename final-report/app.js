@@ -26,8 +26,7 @@ function validate(fields, body) {
     const input = body?.[key];
     const value = typeof input === 'string' ? input.trim() : '';
     if (type === 'number') {
-      const scaledValue = input / step;
-      if (!Number.isFinite(input) || input < min || input > max || Math.abs(scaledValue - Math.round(scaledValue)) > 1e-8) {
+      if (!Number.isFinite(input) || input < min || input > max || Math.abs(input / step - Math.round(input / step)) > 1e-8) {
         errors.push(`${label}は${min}以上${max}以下で、${step}刻みの数値を入力してください。`);
       }
       record[key] = input;
@@ -35,6 +34,8 @@ function validate(fields, body) {
       errors.push(`${label}に正しい日付を入力してください。`);
     } else if (type === 'select' && !options.includes(value)) {
       errors.push(`${label}を選択してください。`);
+    } else if (input !== undefined && typeof input !== 'string') {
+      errors.push(`${label}は文字列で入力してください。`);
     } else if ((!optional && !value) || (max && value.length > max)) {
       errors.push(`${label}は${optional ? '' : '1文字以上、'}${max}文字以内で入力してください。`);
     } else {
